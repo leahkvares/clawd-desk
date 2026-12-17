@@ -1,0 +1,15 @@
+{
+  "01a284df-8e5e-77b5-88a3-0dedb04fdfc0": {
+    "0.1.0": {
+      "released_at": "2026-12-17T18:52:30.377Z",
+      "sha256": "a05537eb63ae63f7082094a098a8a59e0c8dc2c2ca95792311ce525477576495",
+      "size": 185997,
+      "file": "r/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/0.1.0.zip",
+      "settings": {
+        "file": "s/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/0.1.0.html",
+        "size": 44581,
+        "sha256": "b437db32158c4d96ab39e8fd844dee500211697ddc927ace1161ab7fda81efc5"
+      }
+    }
+  }
+}

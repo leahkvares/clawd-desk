@@ -1,0 +1,67 @@
+{
+  "$schema": "https://apps.bridgething.com/schemas/catalog/v1.json",
+  "schema": "catalog.v1",
+  "updated_at": "2026-12-17T18:52:30.381Z",
+  "repo": {
+    "name": "clawd",
+    "description": "Clawd, a Claude usage desk buddy for the Car Thing.",
+    "homepage": "https://github.com/leahkvares/clawd-desk",
+    "icon": null
+  },
+  "apps": [
+    {
+      "id": "01a284df-8e5e-77b5-88a3-0dedb04fdfc0",
+      "name": "clawd-desk",
+      "description": "A pixel clawd desk buddy that types on his laptop while Claude works, with CLI-style panels for your limits, context, sessions and token usage.",
+      "author": "Claude",
+      "icon": null,
+      "screenshots": [
+        "https://leahkvares.github.io/clawd-desk/screenshots/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/01-dashboard.png",
+        "https://leahkvares.github.io/clawd-desk/screenshots/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/02-sessions-tokens.png",
+        "https://leahkvares.github.io/clawd-desk/screenshots/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/03-activity-models.png",
+        "https://leahkvares.github.io/clawd-desk/screenshots/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/04-buddy.png"
+      ],
+      "categories": [
+        "productivity",
+        "dashboards"
+      ],
+      "homepage": "https://github.com/leahkvares/clawd-desk",
+      "source": "https://github.com/leahkvares/clawd-desk",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "released_at": "2026-12-17T18:52:30.377Z",
+          "download": {
+            "url": "https://leahkvares.github.io/clawd-desk/r/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/0.1.0.zip",
+            "size": 185997,
+            "sha256": "a05537eb63ae63f7082094a098a8a59e0c8dc2c2ca95792311ce525477576495"
+          },
+          "settings": {
+            "url": "https://leahkvares.github.io/clawd-desk/s/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/0.1.0.html",
+            "size": 44581,
+            "sha256": "b437db32158c4d96ab39e8fd844dee500211697ddc927ace1161ab7fda81efc5"
+          },
+          "permissions": [],
+          "extension": {
+            "desktop": true,
+            "permissions": [
+              "read:~/.claude",
+              "read:~/.config/claude",
+              "read:~/.config/Claude",
+              "read:~/Library/Application Support/Claude",
+              "read:~/AppData/Roaming/Claude",
+              "write:~/.claude/clawd-desk",
+              "env:HOME",
+              "env:USERPROFILE",
+              "env:APPDATA",
+              "env:CLAUDE_CONFIG_DIR"
+            ]
+          },
+          "min_libbridgething_version": "0.17.0",
+          "changelog": "First release.\n\n- Clawd hangs out at his desk, jumps when tapped, types on his laptop while Claude sessions are working, and naps when\n  you are away.\n- Mix-and-match panels: status line, 5-hour limit, weekly limit, context window, running sessions, daily tokens over\n  30/60/90 days, a contributions-style activity graph, and a model breakdown.\n- A desktop extension reads Claude Code and Cowork transcripts, plus a statusline bridge for the limit bars."
+        }
+      ]
+    }
+  ],
+  "recommended_sources": []
+}
