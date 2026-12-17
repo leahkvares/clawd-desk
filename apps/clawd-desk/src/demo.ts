@@ -45,6 +45,8 @@ export function demoSnapshot(now: number, working: boolean): Snapshot {
       fiveHour: { pct: 37, resetsAt: now + (2 * 60 + 14) * 60_000 },
       sevenDay: { pct: 58, resetsAt: now + (3 * 24 + 7) * 3600_000 },
       updatedAt: now - 40_000,
+      source: 'account',
+      account: 'ok',
     },
     bridge: { seen: true, command: STATUSLINE_COMMAND },
     sessions: working

@@ -49,10 +49,31 @@ A session counts as **working** when its transcript was written in the last 20 s
 call or a prompt that Claude has not answered yet (up to 10 minutes). Clawd gets on his laptop while any session is
 working.
 
-### Limit bars: the status line bridge
+### Limit bars
 
-Claude Code only reports your 5-hour and weekly limits to its status line command. On start, the extension writes a
-small script to `~/.claude/clawd-desk/statusline.sh`. Point Claude Code's status line at it in `~/.claude/settings.json`:
+The 5-hour and weekly limits are shared by claude.ai chat, Cowork and Claude Code, so the bars cover all three. They
+can come from two places. With both on, each bar shows whichever was read most recently, and the panel says which.
+
+#### From your Claude account (opt-in)
+
+Turn on **Limits from your Claude account** in the app's settings. The extension then reads the limits from Anthropic
+every 5 minutes while a Car Thing is connected, whichever Claude app you use.
+
+- It uses Claude Code's saved login: the `Claude Code-credentials` Keychain item on macOS, or
+  `~/.claude/.credentials.json` elsewhere. If you have never logged in to the `claude` CLI, run it once and log in.
+- The first time, macOS may ask whether `security` may read that Keychain item. Choose **Always Allow** so it does not
+  ask every 5 minutes.
+- The token is only ever sent to `api.anthropic.com`. The extension never refreshes it, because refreshing it outside
+  Claude Code can sign Claude Code out. When it expires, the panel asks you to open Claude Code, which refreshes it.
+- The endpoint (`/api/oauth/usage`) is **undocumented**. Community tools use it, but Anthropic can change or remove it,
+  and it rate limits hard. On a 429 the extension keeps the last numbers, marks them `stale`, and backs off to 10, 20,
+  then 30 minutes.
+
+#### From the Claude Code status line
+
+If you use Claude Code in a terminal, its status line gets the limits after every reply. On start, the extension writes
+a small script to `~/.claude/clawd-desk/statusline.sh`. Point Claude Code's status line at it in
+`~/.claude/settings.json`:
 
 ```json
 "statusLine": {
@@ -69,9 +90,9 @@ status line you already have, pass its command as the first argument:
 "command": "~/.claude/clawd-desk/statusline.sh '~/.claude/my-statusline.sh'"
 ```
 
-The limits are shared across claude.ai chat, Cowork and Claude Code, so the bars cover all three. They update whenever
-Claude Code refreshes its status line. Claude Code only sends them on Pro, Max and Ultra plans, after the first
-response in a session. The bridge also gives the session list exact context sizes, costs and session names.
+The status line only runs in the terminal CLI, not in the Claude desktop app. Claude Code only sends limits on Pro, Max
+and Ultra plans, after the first reply in a session. The bridge also gives the session list exact context sizes, costs
+and session names.
 
 ### What it cannot see
 
@@ -83,6 +104,7 @@ response in a session. The bridge also gives the session list exact context size
 ## Options
 
 - **Start on**: panels or big clawd.
+- **Limits from your Claude account**: read the limit bars from your account (see above). Off by default.
 - **Token history**: 30, 60 or 90 days for the daily tokens and models panels.
 - **Count tokens**: everything, or input + output only. Cache reads are usually most of the total.
 - **Session idle window**: how long a quiet session stays in the list.
@@ -106,6 +128,8 @@ The extension asks for:
 
 - read access to `~/.claude`, `~/.config/claude` and the Claude desktop app's data folder;
 - write access to `~/.claude/clawd-desk` only, for the bridge script and its status files;
-- the `HOME`, `USERPROFILE`, `APPDATA` and `CLAUDE_CONFIG_DIR` environment variables.
+- the `HOME`, `USERPROFILE`, `APPDATA`, `CLAUDE_CONFIG_DIR` and `CLAUDE_CODE_OAUTH_TOKEN` environment variables;
+- network access to `api.anthropic.com` and permission to run `/usr/bin/security`, both used only when **Limits from
+  your Claude account** is on.
 
-It makes no network requests.
+With that option off, it makes no network requests.

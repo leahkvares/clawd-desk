@@ -6,6 +6,11 @@ export type Limit = {
   resetsAt: number | null;
 };
 
+// where the account usage poll stands: off, working, or why it is not
+export type AccountState = 'off' | 'ok' | 'no-login' | 'expired' | 'rate-limited' | 'error';
+
+export type LimitSource = 'statusline' | 'account';
+
 export type SessionState = 'working' | 'idle';
 
 export type Session = {
@@ -48,8 +53,10 @@ export type Snapshot = {
   limits: {
     fiveHour: Limit | null;
     sevenDay: Limit | null;
-    // when the statusline bridge last wrote
+    // when the numbers shown were last read, from whichever source supplied them
     updatedAt: number | null;
+    source: LimitSource | null;
+    account: AccountState;
   };
   bridge: {
     // true once a statusline bridge file has ever been seen

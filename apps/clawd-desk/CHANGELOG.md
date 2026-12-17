@@ -1,5 +1,13 @@
 # clawd-desk
 
+## 0.2.0
+
+- Limits from your Claude account: an opt-in setting that reads the 5-hour and weekly limits from Anthropic's account
+  usage endpoint, so the bars work when you only use the Claude desktop app. It uses Claude Code's saved login, polls
+  every 5 minutes, and backs off when rate limited.
+- The limit panels say where their numbers came from and how old they are, and explain what to do when the account
+  login is missing or expired.
+
 ## 0.1.0
 
 First release.

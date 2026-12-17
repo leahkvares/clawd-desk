@@ -1,6 +1,7 @@
 import { asJson, defineExtension, json, type Device } from '@bridgething/extension';
 import { join } from 'node:path';
-import { STATUSLINE_COMMAND, type DeviceToDesktop, type Session, type Snapshot } from '../src/shared.ts';
+import { STATUSLINE_COMMAND, type DeviceToDesktop, type Limit, type Session, type Snapshot } from '../src/shared.ts';
+import { AccountUsage, type AccountRead } from './account.ts';
 import { claudeDirs, coworkDirs } from './paths.ts';
 import { installBridge, readStatus, type StatusRead } from './statusline.ts';
 import { dayKey, projectName, Transcripts, type SessionRecord } from './transcripts.ts';
@@ -27,6 +28,7 @@ defineExtension({
       msg => ctx.log.warn(msg),
     );
     let status: StatusRead | null = null;
+    const account = new AccountUsage(ctx.webapp.version, (level, msg) => ctx.log[level](msg));
     let current: Snapshot | null = null;
     let lastBody = '';
     let lastSentAt = 0;
@@ -45,13 +47,21 @@ defineExtension({
       if (payload?.type === 'hello') sendTo(device);
     });
 
+    // turning the option on should not wait out a poll interval
+    ctx.on('config', (_device, key, value) => {
+      if (key === 'account_usage' && value === 'true') void account.poll(true, true);
+    });
+
     const tick = async () => {
       if (stopped) return;
       try {
         await transcripts.scan();
         status = await readStatus();
-        const idleMinutes = idleWindow(ctx.devices.map(d => d.config.idle_minutes));
-        current = snapshot(transcripts, status, idleMinutes);
+        const live = ctx.devices.filter(d => d.connected);
+        // only spend the endpoint's tight budget while some car thing wants it
+        await account.poll(live.some(d => d.config.account_usage === 'true'));
+        const idleMinutes = idleWindow(live.map(d => d.config.idle_minutes));
+        current = snapshot(transcripts, status, account.current, idleMinutes);
         const body = JSON.stringify({ ...current, generatedAt: 0 });
         // sessions age into idle on their own, so a quiet desk still needs the heartbeat
         const now = Date.now();
@@ -83,7 +93,20 @@ function idleWindow(values: (string | undefined)[]): number {
   return 30;
 }
 
-function snapshot(transcripts: Transcripts, status: StatusRead, idleMinutes: number): Snapshot {
+// each window comes from whichever source read it most recently
+function pick(
+  statusline: Limit | null,
+  statuslineAt: number | null,
+  fromAccount: Limit | null,
+  accountAt: number | null,
+): { limit: Limit | null; at: number | null; source: 'statusline' | 'account' | null } {
+  if (fromAccount && (!statusline || (accountAt ?? 0) >= (statuslineAt ?? 0)))
+    return { limit: fromAccount, at: accountAt, source: 'account' };
+  if (statusline) return { limit: statusline, at: statuslineAt, source: 'statusline' };
+  return { limit: null, at: null, source: null };
+}
+
+function snapshot(transcripts: Transcripts, status: StatusRead, account: AccountRead, idleMinutes: number): Snapshot {
   const now = Date.now();
   const sessions: Session[] = [];
   for (const record of transcripts.sessions.values()) {
@@ -101,7 +124,18 @@ function snapshot(transcripts: Transcripts, status: StatusRead, idleMinutes: num
     generatedAt: now,
     today: dayKey(now),
     tzOffset: new Date(now).getTimezoneOffset(),
-    limits: { fiveHour: status.fiveHour, sevenDay: status.sevenDay, updatedAt: status.updatedAt },
+    limits: (() => {
+      const five = pick(status.fiveHour, status.fiveHourAt, account.fiveHour, account.fetchedAt);
+      const seven = pick(status.sevenDay, status.sevenDayAt, account.sevenDay, account.fetchedAt);
+      const newest = (five.at ?? 0) >= (seven.at ?? 0) ? five : seven;
+      return {
+        fiveHour: five.limit,
+        sevenDay: seven.limit,
+        updatedAt: newest.at,
+        source: newest.source,
+        account: account.state,
+      };
+    })(),
     bridge: { seen: status.seen, command: STATUSLINE_COMMAND },
     sessions: sessions.slice(0, MAX_SESSIONS),
     days,

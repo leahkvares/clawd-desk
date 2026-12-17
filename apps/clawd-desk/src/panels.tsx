@@ -13,7 +13,7 @@ import {
   weekday,
   weekdayClock,
 } from './format';
-import { PANELS, type Day, type Limit, type PanelId, type Session, type Snapshot } from './shared';
+import { PANELS, type AccountState, type Day, type Limit, type PanelId, type Session, type Snapshot } from './shared';
 
 export type Range = 30 | 60 | 90;
 export type Metric = 'all' | 'io';
@@ -159,8 +159,16 @@ function Seg({ label, value }: { label: string; value: number | null }) {
 
 // --- limits --------------------------------------------------------------------------------
 
+const ACCOUNT_NOTES: Partial<Record<AccountState, string>> = {
+  'no-login': 'no claude code login found. run claude in a terminal and log in once',
+  expired: 'your claude code login expired. open claude code once to refresh it',
+  'rate-limited': 'anthropic is rate limiting usage checks; trying again in a few minutes',
+  error: 'could not read your account usage; trying again in a few minutes',
+};
+
 function LimitPanel({ snap, now, which }: PanelProps & { which: 'fiveHour' | 'sevenDay' }) {
   const limit: Limit | null = snap?.limits[which] ?? null;
+  const account: AccountState = snap?.limits.account ?? 'off';
   const title = which === 'fiveHour' ? '5-hour limit' : 'weekly limit';
   const resets =
     limit?.resetsAt && snap
@@ -168,22 +176,29 @@ function LimitPanel({ snap, now, which }: PanelProps & { which: 'fiveHour' | 'se
         ? `resets in ${duration(limit.resetsAt - now)} · ${clock(limit.resetsAt, snap.tzOffset)}`
         : `resets ${weekdayClock(limit.resetsAt, snap.tzOffset)} · in ${duration(limit.resetsAt - now)}`
       : limit
-        ? 'window reset; fills in on your next message'
+        ? 'window reset; fills in with your next message'
         : '';
-  const updated = snap?.limits.updatedAt ? `seen ${ago(now - snap.limits.updatedAt)}` : undefined;
+  const source = snap?.limits.source === 'account' ? 'account' : 'status line';
+  // a failing poll keeps its last numbers; say so instead of hiding them
+  const retrying = snap?.limits.source === 'account' && account !== 'ok' ? ' · stale' : '';
+  const updated = snap?.limits.updatedAt ? `${source} · ${ago(now - snap.limits.updatedAt)}${retrying}` : undefined;
   return (
     <Box size={1} title={title} right={limit ? updated : undefined}>
       {!snap ? (
         <Waiting snap={snap} />
       ) : !limit ? (
         <div className="empty-note">
-          {snap.bridge.seen ? (
-            'no limit data yet; claude code sends it after a response on a pro or max plan'
-          ) : (
-            <span>
-              point claude code's statusLine at <code>{snap.bridge.command}</code>
-            </span>
-          )}
+          {ACCOUNT_NOTES[account] ??
+            (account === 'ok' ? (
+              'your account reported no limit for this window'
+            ) : snap.bridge.seen ? (
+              'no limit data yet; claude code sends it after a reply on a pro or max plan'
+            ) : (
+              <span>
+                turn on <code>limits from your claude account</code> in settings, or point claude code's statusLine at{' '}
+                <code>{snap.bridge.command}</code>
+              </span>
+            ))}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingTop: 4 }}>

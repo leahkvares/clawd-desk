@@ -1,7 +1,7 @@
 {
   "id": "01a284df-8e5e-77b5-88a3-0dedb04fdfc0",
   "name": "clawd-desk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A pixel clawd desk buddy that types on his laptop while Claude works, with CLI-style panels for your limits, context, sessions and token usage.",
   "settings": "settings.html",
   "config": [
@@ -20,6 +20,15 @@
           "buddy": "big clawd"
         },
         "default": "dashboard"
+      }
+    },
+    {
+      "type": "boolean",
+      "data": {
+        "key": "account_usage",
+        "label": "Limits from your Claude account",
+        "description": "Reads the 5-hour and weekly limits straight from your account, so they update even when you only use the Claude desktop app. Uses Claude Code's saved login (macOS may ask to allow keychain access) and an undocumented Anthropic endpoint, checked every 5 minutes.",
+        "default": false
       }
     },
     {
@@ -97,7 +106,10 @@
       "env:HOME",
       "env:USERPROFILE",
       "env:APPDATA",
-      "env:CLAUDE_CONFIG_DIR"
+      "env:CLAUDE_CONFIG_DIR",
+      "net:api.anthropic.com",
+      "run:/usr/bin/security",
+      "env:CLAUDE_CODE_OAUTH_TOKEN"
     ],
     "api": 1
   }

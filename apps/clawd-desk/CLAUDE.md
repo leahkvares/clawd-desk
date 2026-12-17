@@ -19,8 +19,11 @@ The `ctx` contract, the permission grammar, the dev loop, and the gotchas:
 - `src/shared.ts` is the wire format (`Snapshot`) and the panel catalog. Both halves import it.
 - `extension/transcripts.ts` tails `~/.claude/projects/**/*.jsonl` and Cowork transcripts incrementally, dedupes
   assistant lines by `message.id` + `requestId`, and aggregates per local day and model.
-- `extension/statusline.ts` writes `~/.claude/clawd-desk/statusline.sh` and reads the status JSON it saves. That is
-  the only source for the 5-hour and weekly limits.
+- `extension/statusline.ts` writes `~/.claude/clawd-desk/statusline.sh` and reads the status JSON it saves, one of
+  the two sources for the 5-hour and weekly limits. `main.ts` takes each window from whichever source read it last.
+- `extension/account.ts` is the opt-in `account_usage` poll of anthropic's undocumented `/api/oauth/usage`, using
+  claude code's keychain or `.credentials.json` token. It never refreshes the token, polls at most every 5 minutes, and
+  backs off on 429. Keychain reads use `Deno.Command`: the `node:child_process` shim needs env vars we do not grant.
 - `extension/main.ts` rescans every 4s and broadcasts a snapshot when it changes, or every 30s as a heartbeat. The
   webapp sends `{ type: 'hello' }` on connect to get one right away.
 - `src/App.tsx` packs the chosen panels into pages of four units (short = 1, tall = 2). The layout lives in the

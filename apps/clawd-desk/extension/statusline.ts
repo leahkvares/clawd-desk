@@ -50,6 +50,8 @@ export type StatusRead = {
   updatedAt: number | null;
   fiveHour: Limit | null;
   sevenDay: Limit | null;
+  fiveHourAt: number | null;
+  sevenDayAt: number | null;
   bySession: Map<string, StatusEntry>;
 };
 
@@ -71,7 +73,15 @@ export async function installBridge(warn: (msg: string) => void): Promise<void> 
 
 export async function readStatus(): Promise<StatusRead> {
   const dir = join(bridgeDir(), 'status');
-  const result: StatusRead = { seen: false, updatedAt: null, fiveHour: null, sevenDay: null, bySession: new Map() };
+  const result: StatusRead = {
+    seen: false,
+    updatedAt: null,
+    fiveHour: null,
+    sevenDay: null,
+    fiveHourAt: null,
+    sevenDayAt: null,
+    bySession: new Map(),
+  };
   let names: string[];
   try {
     names = await readdir(dir);
@@ -108,11 +118,13 @@ export async function readStatus(): Promise<StatusRead> {
     if (five && mtimeMs > fiveAt) {
       fiveAt = mtimeMs;
       result.fiveHour = five;
+      result.fiveHourAt = mtimeMs;
     }
     const seven = limit(data.rate_limits?.seven_day, now);
     if (seven && mtimeMs > sevenAt) {
       sevenAt = mtimeMs;
       result.sevenDay = seven;
+      result.sevenDayAt = mtimeMs;
     }
     if (typeof data.session_id === 'string') {
       const cw = data.context_window;

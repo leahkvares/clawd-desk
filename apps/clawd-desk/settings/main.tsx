@@ -158,14 +158,20 @@ function Settings() {
 
       <h2>limit bars</h2>
       <p className="note">
-        claude code only reports your 5-hour and weekly limits to its status line. the desktop extension writes a small
-        bridge script that saves a copy for the car thing. add this to <code>~/.claude/settings.json</code>:
+        the 5-hour and weekly bars can come from two places. turn on <b>limits from your claude account</b> below to
+        read them from your account every 5 minutes. that works if you only use the claude desktop app, as long as you
+        have logged in to claude code once. it uses an undocumented anthropic endpoint, so it may stop working without
+        notice.
+      </p>
+      <p className="note">
+        or, if you use claude code in a terminal, point its status line at the bridge the extension installs, in{' '}
+        <code>~/.claude/settings.json</code>:
       </p>
       <pre>{SNIPPET}</pre>
       <p className="note">
         to keep a status line you already have, pass its command as an argument:{' '}
-        <code>{STATUSLINE_COMMAND} 'your-command'</code>. the limits are shared by claude.ai chat, cowork and claude
-        code, so the bars cover all three.
+        <code>{STATUSLINE_COMMAND} 'your-command'</code>. with both on, each bar shows whichever was read last. the
+        limits are shared by claude.ai chat, cowork and claude code, so the bars cover all three.
       </p>
 
       <h2>options</h2>
