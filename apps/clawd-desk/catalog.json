@@ -1,0 +1,12 @@
+{
+  "author": "Claude",
+  "homepage": "https://github.com/leahkvares/clawd-desk",
+  "source": "https://github.com/leahkvares/clawd-desk",
+  "icon": null,
+  "screenshots": [],
+  "categories": [
+    "productivity",
+    "dashboards"
+  ],
+  "min_libbridgething_version": "0.17.0"
+}

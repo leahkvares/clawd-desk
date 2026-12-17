@@ -1,0 +1,104 @@
+{
+  "id": "01a284df-8e5e-77b5-88a3-0dedb04fdfc0",
+  "name": "clawd-desk",
+  "version": "0.1.0",
+  "description": "A pixel clawd desk buddy that types on his laptop while Claude works, with CLI-style panels for your limits, context, sessions and token usage.",
+  "settings": "settings.html",
+  "config": [
+    {
+      "type": "enum",
+      "data": {
+        "key": "start_view",
+        "label": "Start on",
+        "description": "What the screen shows when the app opens. Mode switches between them.",
+        "choices": [
+          "dashboard",
+          "buddy"
+        ],
+        "choiceLabels": {
+          "dashboard": "clawd + panels",
+          "buddy": "big clawd"
+        },
+        "default": "dashboard"
+      }
+    },
+    {
+      "type": "enum",
+      "data": {
+        "key": "token_range",
+        "label": "Token history",
+        "description": "Days shown by the daily tokens and models panels. Tap either panel to cycle.",
+        "choices": [
+          "30",
+          "60",
+          "90"
+        ],
+        "choiceLabels": {
+          "30": "30 days",
+          "60": "60 days",
+          "90": "90 days"
+        },
+        "default": "30"
+      }
+    },
+    {
+      "type": "enum",
+      "data": {
+        "key": "token_metric",
+        "label": "Count tokens",
+        "description": "Cache reads usually dwarf everything else. Leave them out to see what you actually typed and got back.",
+        "choices": [
+          "all",
+          "io"
+        ],
+        "choiceLabels": {
+          "all": "everything, cache included",
+          "io": "input + output only"
+        },
+        "default": "all"
+      }
+    },
+    {
+      "type": "number",
+      "data": {
+        "key": "idle_minutes",
+        "label": "Session idle window",
+        "description": "Minutes a quiet session stays in the sessions list.",
+        "min": 1,
+        "max": 1440,
+        "step": 1,
+        "default": 30
+      }
+    },
+    {
+      "type": "boolean",
+      "data": {
+        "key": "sleep",
+        "label": "Clawd naps",
+        "description": "Clawd falls asleep after 3 hours with no Claude activity. Tap him to wake him up.",
+        "default": true
+      }
+    }
+  ],
+  "permissions": [],
+  "art": {
+    "heroPx": 248,
+    "thumbPx": 96
+  },
+  "extension": {
+    "entry": "extension/desktop.mjs",
+    "permissions": [
+      "read:~/.claude",
+      "read:~/.config/claude",
+      "read:~/.config/Claude",
+      "read:~/Library/Application Support/Claude",
+      "read:~/AppData/Roaming/Claude",
+      "write:~/.claude/clawd-desk",
+      "env:HOME",
+      "env:USERPROFILE",
+      "env:APPDATA",
+      "env:CLAUDE_CONFIG_DIR"
+    ],
+    "api": 1
+  }
+}

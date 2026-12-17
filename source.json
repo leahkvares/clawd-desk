@@ -1,0 +1,8 @@
+{
+  "name": "clawd",
+  "description": "Clawd, a Claude usage desk buddy for the Car Thing.",
+  "homepage": "https://github.com/leahkvares/clawd-desk",
+  "icon": null,
+  "base_url": "https://leahkvares.github.io/clawd-desk",
+  "recommended_sources": []
+}
