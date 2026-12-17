@@ -10,6 +10,17 @@
         "size": 44581,
         "sha256": "b437db32158c4d96ab39e8fd844dee500211697ddc927ace1161ab7fda81efc5"
       }
+    },
+    "0.2.0": {
+      "released_at": "2026-12-17T20:14:27.597Z",
+      "sha256": "1648ae6924202a3a3de6294d9be42e7b135501f261e5b3677befaa75961f8db8",
+      "size": 189246,
+      "file": "r/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/0.2.0.zip",
+      "settings": {
+        "file": "s/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/0.2.0.html",
+        "size": 44963,
+        "sha256": "5668903f782202e9b5195dd524c011261af4067e13fd4b9e09b7be7b7d1f00bc"
+      }
     }
   }
 }

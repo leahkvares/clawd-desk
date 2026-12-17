@@ -1,7 +1,7 @@
 {
   "$schema": "https://apps.bridgething.com/schemas/catalog/v1.json",
   "schema": "catalog.v1",
-  "updated_at": "2026-12-17T18:52:30.381Z",
+  "updated_at": "2026-12-17T20:14:27.602Z",
   "repo": {
     "name": "clawd",
     "description": "Clawd, a Claude usage desk buddy for the Car Thing.",
@@ -29,6 +29,41 @@
       "source": "https://github.com/leahkvares/clawd-desk",
       "versions": [
         {
+          "version": "0.2.0",
+          "released_at": "2026-12-17T20:14:27.597Z",
+          "download": {
+            "url": "https://leahkvares.github.io/clawd-desk/r/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/0.2.0.zip",
+            "size": 189246,
+            "sha256": "1648ae6924202a3a3de6294d9be42e7b135501f261e5b3677befaa75961f8db8"
+          },
+          "settings": {
+            "url": "https://leahkvares.github.io/clawd-desk/s/01a284df-8e5e-77b5-88a3-0dedb04fdfc0/0.2.0.html",
+            "size": 44963,
+            "sha256": "5668903f782202e9b5195dd524c011261af4067e13fd4b9e09b7be7b7d1f00bc"
+          },
+          "permissions": [],
+          "extension": {
+            "desktop": true,
+            "permissions": [
+              "read:~/.claude",
+              "read:~/.config/claude",
+              "read:~/.config/Claude",
+              "read:~/Library/Application Support/Claude",
+              "read:~/AppData/Roaming/Claude",
+              "write:~/.claude/clawd-desk",
+              "env:HOME",
+              "env:USERPROFILE",
+              "env:APPDATA",
+              "env:CLAUDE_CONFIG_DIR",
+              "net:api.anthropic.com",
+              "run:/usr/bin/security",
+              "env:CLAUDE_CODE_OAUTH_TOKEN"
+            ]
+          },
+          "min_libbridgething_version": "0.17.0",
+          "changelog": "- Limits from your Claude account: an opt-in setting that reads the 5-hour and weekly limits from Anthropic's account\n  usage endpoint, so the bars work when you only use the Claude desktop app. It uses Claude Code's saved login, polls\n  every 5 minutes, and backs off when rate limited.\n- The limit panels say where their numbers came from and how old they are, and explain what to do when the account\n  login is missing or expired."
+        },
+        {
           "version": "0.1.0",
           "released_at": "2026-12-17T18:52:30.377Z",
           "download": {
@@ -54,7 +89,10 @@
               "env:HOME",
               "env:USERPROFILE",
               "env:APPDATA",
-              "env:CLAUDE_CONFIG_DIR"
+              "env:CLAUDE_CONFIG_DIR",
+              "net:api.anthropic.com",
+              "run:/usr/bin/security",
+              "env:CLAUDE_CODE_OAUTH_TOKEN"
             ]
           },
           "min_libbridgething_version": "0.17.0",
